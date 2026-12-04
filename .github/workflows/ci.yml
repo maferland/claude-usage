@@ -58,6 +58,12 @@ jobs:
       - name: Check Rust formatting
         run: cd src-tauri && cargo fmt --check
 
+      - name: Install Tauri development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
       - name: Run Clippy
         run: cd src-tauri && cargo clippy -- -D warnings
 
