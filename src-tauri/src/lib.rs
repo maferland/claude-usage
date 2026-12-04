@@ -540,12 +540,10 @@ pub fn run() {
                             let _ = window_clone.hide();
                             update_tray_menu_text(&app_clone, false);
                         }
-                        tauri::WindowEvent::Focused(focused) => {
-                            if !focused {
-                                // Hide window when it loses focus
-                                let _ = window_clone.hide();
-                                update_tray_menu_text(&app_clone, false);
-                            }
+                        tauri::WindowEvent::Focused(false) => {
+                            // Hide window when it loses focus
+                            let _ = window_clone.hide();
+                            update_tray_menu_text(&app_clone, false);
                         }
                         _ => {}
                     }
